@@ -1,7 +1,7 @@
 {
   "id": "arttimeline",
   "title": "Art Timeline",
-  "description": "Explore five museum collections through time, compare art and materials, and size open images for printing.",
+  "description": "Explore six museum collections through time, compare art and materials, and size open images for printing.",
   "category": "media",
   "tags": [
     "art",
@@ -15,8 +15,12 @@
   "source": "https://github.com/jsdyer/arttimeline",
   "hosting": "project",
   "access": "browser",
+  "result_directory": {
+    "path": "canadian-art/",
+    "title": "Montréal museum artworks"
+  },
   "data_info": {
     "mode": "mixed",
-    "detail": "Live Met, Chicago and Cleveland searches plus dated NGA and Getty selections with individual image rights."
+    "detail": "Live Met, Chicago and Cleveland searches plus dated NGA, Getty and Montréal selections with individual image rights."
   }
 }

@@ -5,7 +5,7 @@ A browser collection explorer for [CoolCode](https://coolcode.ca/), using The Me
 Search for an artist, place or subject; page through the museums' results; filter the loaded works by material, place, museum and overlapping date range; and compare any two works with their original records and credits. Download the visible records as CSV or the comparison as JSON. No account or key is needed.
 
 <!-- coolcode:guide -->
-Search the Met, Chicago or Cleveland live, then compare periods and materials across five museums. The opening selection adds NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json.
+Search the Met, Chicago or Cleveland live, then compare periods and materials across six museums. The opening selection adds Montréal, NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json.
 <!-- /coolcode:guide -->
 
 ## Try it
@@ -76,3 +76,7 @@ The opening records, comparisons, exports and Met live custom searches were chec
 The detail view and comparison show 300-PPI and 150-PPI estimates for a linked open image. The collector reads at most 128 KiB from each selected JPEG to verify its actual served width/height, retaining the museum-reported original dimensions separately. This matters: NGA sometimes serves a smaller derivative than the CSV’s original-image size. Live Cleveland results use its reported print-file dimensions and are labelled accordingly. Met/Chicago records lacking image pixels show no estimate. Artwork dimensions, display thumbnails and unknown rights never become print measurements. These are uncropped image dimensions, without borders or a print-quality guarantee.
 
 Verified with real source exports and one JPEG header from each new provider, then with all configured additions during collection. CI additionally exercises the NGA filter and print-details UI, arbitrary museum search, failed-provider retention, comparison export, safe text and mobile layout. No API keys, Worker route, VPS or automatic schedule is needed for these additions.
+
+## Refresh Montréal records
+
+Run python3 scripts/refresh_mac.py to download the Musée d’art contemporain de Montréal public-domain selection, inspect web/data/mac.json and publish the changes. Museum metadata is CC BY 4.0. Image files are not copied; follow the museum link for individual image terms. This snapshot is separate from the configured live searches and opening-collection refresh.

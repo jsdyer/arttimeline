@@ -11,7 +11,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def main():
     screenshots=ROOT/'browser-checks'; screenshots.mkdir(exist_ok=True)
     fixture=json.loads((ROOT/'web/data/collection.json').read_text())
-    expected=len(fixture['records'])
+    expected=len(fixture['records'])+len(json.loads((ROOT/'web/data/mac.json').read_text())['records'])
     with tempfile.TemporaryDirectory() as temp:
         shutil.copytree(ROOT/'dist',Path(temp)/'arttimeline')
         server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=temp))

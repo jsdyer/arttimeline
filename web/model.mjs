@@ -1,4 +1,4 @@
-export const PROVIDERS = {met: 'The Metropolitan Museum of Art', aic: 'Art Institute of Chicago',cma:'Cleveland Museum of Art',nga:'National Gallery of Art',getty:'J. Paul Getty Museum'};
+export const PROVIDERS = {met: 'The Metropolitan Museum of Art', aic: 'Art Institute of Chicago',cma:'Cleveland Museum of Art',nga:'National Gallery of Art',getty:'J. Paul Getty Museum',mac:'Musée d’art contemporain de Montréal'};
 export const AIC_FIELDS = 'id,title,date_display,date_start,date_end,artist_display,artist_title,place_of_origin,medium_display,dimensions,credit_line,is_public_domain,image_id,artwork_type_title,department_title,main_reference_number';
 const str = value => typeof value === 'string' ? value.trim() : '';
 const year = value => Number.isInteger(value) && Math.abs(value) <= 100000 ? value : null;
