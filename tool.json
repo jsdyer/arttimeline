@@ -1,14 +1,16 @@
 {
   "id": "arttimeline",
   "title": "Art Timeline",
-  "description": "Explore six museum collections through time, compare art and materials, and size open images for printing.",
+  "description": "Explore art across centuries, compare works and search Harvard Art Museums for related pieces.",
   "category": "media",
   "tags": [
     "art",
     "museums",
     "public domain",
     "timeline",
-    "culture"
+    "culture",
+    "Harvard Art Museums",
+    "paintings"
   ],
   "icon": "library-big",
   "url": "/arttimeline/",
@@ -21,7 +23,7 @@
   },
   "data_info": {
     "mode": "mixed",
-    "detail": "Live Met, Chicago and Cleveland searches plus dated NGA, Getty and Montréal selections with individual image rights.",
+    "detail": "Search the Met, Chicago, Cleveland and Harvard live. Dated selections include NGA, Getty and Montréal. Check image rights on each record.",
     "cadence": "Live museum searches; opening collection and Montréal selection refreshed manually"
   }
 }

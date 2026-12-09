@@ -8,6 +8,21 @@ if (box) {
     direct = box.querySelector(".external-search"),
     run = form.querySelector("button");
   const { provider, route, search, hostname } = box.dataset;
+  const sort = box.querySelector("#museum-order");
+  sort.onchange = () => {
+    const key = (x) =>
+      sort.value === "rank"
+        ? Number(x.dataset.rank)
+        : x.dataset.year === ""
+          ? Infinity
+          : Number(x.dataset.year);
+    list.append(
+      ...Array.from(list.children).sort(
+        (a, b) =>
+          key(a) - key(b) || Number(a.dataset.rank) - Number(b.dataset.rank),
+      ),
+    );
+  };
   let job;
   function reset() {
     job?.abort();
@@ -78,23 +93,12 @@ if (box) {
         link.rel = "noreferrer";
         item.append(link);
         if (row.info) item.append(node("p", row.info));
-        if (
-          row.image &&
-          /^https:\/\/(nrs\.harvard\.edu|images\.harvardartmuseums\.org)\//.test(
-            row.image,
-          )
-        ) {
-          const image = document.createElement("img");
-          image.alt = row.title;
-          image.loading = "lazy";
-          image.referrerPolicy = "no-referrer";
-          image.onerror = () => image.remove();
-          image.src = row.image;
-          item.append(image);
-        }
+        item.dataset.year = Number.isInteger(row.year) ? String(row.year) : "";
+        item.dataset.rank = String(list.children.length);
         if (row.note) item.append(node("p", row.note));
         list.append(item);
       }
+      sort.onchange();
       const n = list.children.length;
       notice.textContent = n
         ? "Showing " +
@@ -102,7 +106,7 @@ if (box) {
           (n === 1 ? " match" : " matches") +
           " from " +
           provider +
-          ". Open a title for the original record."
+          ". Open a title for the museum record and available images."
         : "No matches here. Try a shorter phrase or search the source directly.";
     } catch {
       if (current === job)

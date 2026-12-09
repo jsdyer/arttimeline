@@ -7,7 +7,7 @@ Search for an artist, place or subject; page through the museums' results; filte
 <!-- coolcode:guide -->
 Search the Met, Chicago or Cleveland live, then compare periods and materials across six museums. The opening selection adds Montréal, NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json.
 
-Explore Harvard Art Museums from the optional panel beside the main search. Look for the same artist or subject at Harvard. Open a title for the full record and image rights. Available previews load from Harvard. These works stay outside your saved comparison.
+Explore Harvard Art Museums from the optional panel beside the main search. Look for the same artist or subject at Harvard. Sort the matches by starting year. Open a title to view available images and rights at Harvard. These works stay outside your saved comparison.
 <!-- /coolcode:guide -->
 
 ## Try it

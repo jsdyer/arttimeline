@@ -22,10 +22,14 @@ def main():
                 errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                 page.route('**/assets/tool-metrics.js',lambda route:route.fulfill(status=200,body=''))
                 page.goto(f'http://127.0.0.1:{server.server_port}/arttimeline/')
-                page.route("**/api/arttimeline/harvard",lambda r:r.fulfill(headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Content-Type"},json={"rows":[{"title":"Source match","url":"https://harvardartmuseums.org/record","info":"Source date"}]}))
+                page.route("**/api/arttimeline/harvard",lambda r:r.fulfill(headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Content-Type"},json={"rows":[{"title":"Source match","url":"https://harvardartmuseums.org/record","info":"Source date","year":1900},{"title":"Older work","url":"https://harvardartmuseums.org/older","year":1600},{"title":"Undated","url":"https://harvardartmuseums.org/unknown"}]}))
                 page.click("#other-collection summary")
                 page.locator("#other-collection [data-example]").first.click()
                 page.wait_for_selector("#other-collection li a")
+                assert page.inner_text("#other-collection li a")=="Source match"
+                page.select_option("#museum-order","date")
+                assert page.locator("#other-collection li a").all_text_contents()==["Older work","Source match","Undated"]
+                page.select_option("#museum-order","rank")
                 assert page.inner_text("#other-collection li a")=="Source match"
                 page.fill("#other-query","changed")
                 assert page.locator("#other-collection li").count()==0
