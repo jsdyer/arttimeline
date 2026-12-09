@@ -22,6 +22,14 @@ def main():
                 errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                 page.route('**/assets/tool-metrics.js',lambda route:route.fulfill(status=200,body=''))
                 page.goto(f'http://127.0.0.1:{server.server_port}/arttimeline/')
+                page.route("**/api/arttimeline/harvard",lambda r:r.fulfill(headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Content-Type"},json={"rows":[{"title":"Source match","url":"https://harvardartmuseums.org/record","info":"Source date"}]}))
+                page.click("#other-collection summary")
+                page.locator("#other-collection [data-example]").first.click()
+                page.wait_for_selector("#other-collection li a")
+                assert page.inner_text("#other-collection li a")=="Source match"
+                page.fill("#other-query","changed")
+                assert page.locator("#other-collection li").count()==0
+                page.click("#other-collection summary")
                 page.wait_for_function(f"document.querySelectorAll('.art-card').length === {expected}")
                 assert f'{expected} works' in page.locator('#result-count').inner_text()
                 page.locator('#filter-text').fill('cypresses')

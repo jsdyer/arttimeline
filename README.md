@@ -6,6 +6,8 @@ Search for an artist, place or subject; page through the museums' results; filte
 
 <!-- coolcode:guide -->
 Search the Met, Chicago or Cleveland live, then compare periods and materials across six museums. The opening selection adds Montréal, NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json.
+
+Explore Harvard Art Museums from the optional panel beside the main search. Look for the same artist or subject at Harvard. Open a title for the full record and image rights. Available previews load from Harvard. These works stay outside your saved comparison.
 <!-- /coolcode:guide -->
 
 ## Try it
@@ -80,3 +82,7 @@ Verified with real source exports and one JPEG header from each new provider, th
 ## Refresh Montréal records
 
 Run python3 scripts/refresh_mac.py to download the Musée d’art contemporain de Montréal public-domain selection, inspect web/data/mac.json and publish the changes. Museum metadata is CC BY 4.0. Image files are not copied; follow the museum link for individual image terms. This snapshot is separate from the configured live searches and opening-collection refresh.
+
+## Optional Harvard Art Museums search
+
+Only an explicit submission or example sends the separate query to the shared CoolCode Worker at `/api/arttimeline/harvard`. It uses a server secret, limits requests and returns up to ten linked records. Results stay out of saved data and exports. The source link also works during outages.
