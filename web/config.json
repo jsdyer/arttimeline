@@ -78,5 +78,11 @@
     "gettyObjectIds": [
       "c88b3df0-de91-4f5b-a9ef-7b2b9a6d8abb"
     ]
+  },
+  "colourPresets": {
+    "Slate blue": "487189",
+    "Ochre": "B48C48",
+    "Rose": "AF625F",
+    "Pine": "4A634E"
   }
 }

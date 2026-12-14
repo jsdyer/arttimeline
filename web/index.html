@@ -2,7 +2,30 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#142d31"><title>Museum Art Search and Print Size Calculator · CoolCode</title><link rel="canonical" href="https://coolcode.ca/{{TOOL_ID}}/"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}<meta name="application-name" content="{{TITLE}}">
 <script type="module" src="./catalogue.mjs"></script></head>
 <body><a class="skip" href="#explore">Skip to the collection</a><header class="top"><a href="https://coolcode.ca/" class="brand">CoolCode<span> / </span>Art Timeline</a><nav><a href="./canadian-art/">Montréal artworks</a><a href="#method">Sources & method</a><a href="{{SOURCE_URL}}">GitHub</a></nav></header>
-<main><section class="hero"><div class="hero-copy"><p class="eyebrow">An open collection, across centuries</p><h1>Art has a way<br>of <em>travelling.</em></h1><p class="intro">Follow a subject through time. Put six collections in conversation. Find the details you would have walked past.</p><a class="button light" href="#explore">Explore the collection</a><p class="hero-small">The Met · Chicago · Cleveland · National Gallery of Art · Getty · Montréal</p></div><figure class="hero-art"><div id="hero-image" class="hero-image"></div><figcaption id="hero-caption">Loading an open-access artwork…</figcaption></figure></section>
+<main><section class="hero"><div class="hero-copy"><p class="eyebrow">An open collection, across centuries</p><h1>Art has a way<br>of <em>travelling.</em></h1><p class="intro">Follow a subject through time. Put six collections in conversation. Find the details you would have walked past.</p><a class="button light" href="#explore">Explore the collection</a> <a href="#colours" class="hero-colour">Match a colour ↓</a><p class="hero-small">The Met · Chicago · Cleveland · National Gallery of Art · Getty · Montréal</p></div><figure class="hero-art"><div id="hero-image" class="hero-image"></div><figcaption id="hero-caption">Loading an open-access artwork…</figcaption></figure></section>
+<section class="pigments" id="colours" aria-labelledby="colour-title">
+  <div class="pigment-head">
+    <div>
+      <p class="eyebrow">Art Institute of Chicago · Public domain</p>
+      <h2 id="colour-title">One colour, three decades.</h2>
+      <p>Choose a colour or <a href="https://coolcode.ca/photolab/#drop">pick a pixel from a photo in Photo Lab</a>. Find paintings with a similar dominant colour. Only the hex code travels between tools.</p>
+    </div>
+    <div>
+      <form id="colour-form">
+        <label>Pick<input id="colour-picker" type="color" aria-label="Pick a colour"></label>
+        <label>Hex colour<input id="colour-text" type="text" maxlength="7" required pattern="#?[A-Fa-f0-9]{6}" title="Six hexadecimal digits with an optional # prefix" autocomplete="off" spellcheck="false" placeholder="#487189"></label>
+        <button type="submit">Find paintings</button>
+      </form>
+      <div id="colour-presets" aria-label="Example colours"></div>
+    </div>
+  </div>
+  <p role="status" id="colour-result"></p>
+  <div id="colour-gallery"></div>
+  <div id="colour-foot" hidden>
+    <a id="colour-share">Link to this colour</a> · <a href="#comparison">View comparison</a>
+    <p class="fine">Matches use the closest dominant colours in a saved <a href="https://github.com/art-institute-of-chicago/api-data">Chicago collection</a>, one painting per decade by starting year. The comparison uses OKLab colour distance in this tab. A dominant swatch can represent just one part of the image. Bright colours may have only distant matches. Images load from the museum.</p>
+  </div>
+</section>
 <section class="workspace" id="explore"><div class="section-head"><div><p class="eyebrow">Make your own exhibition</p><h2>A subject. A century. A connection.</h2></div><button class="quiet" id="reset">Return to the opening collection</button></div>
 <form id="search-form" class="search-form"><label class="search-label">Search museum collections<input id="query" type="search" maxlength="300" placeholder="An artist, a place, a subject…" required></label><label>Search in<select id="search-provider"><option value="all">All live sources</option><option value="met">The Met</option><option value="aic">Art Institute of Chicago</option><option value="cma">Cleveland Museum of Art</option></select></label><button id="search-submit" type="submit">Search collections</button></form>
  <details id="other-collection" data-route="arttimeline/harvard" data-provider="Harvard Art Museums" data-hostname="harvardartmuseums.org" data-search="https://harvardartmuseums.org/collections?q=">

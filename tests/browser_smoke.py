@@ -2,7 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import json, shutil, tempfile, threading
+import json, os, shutil, tempfile, threading
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -18,7 +18,7 @@ def main():
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':960})
+                browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"));page=browser.new_page(viewport={'width':1280,'height':960})
                 errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                 page.route('**/assets/tool-metrics.js',lambda route:route.fulfill(status=200,body=''))
                 page.goto(f'http://127.0.0.1:{server.server_port}/arttimeline/')
@@ -76,6 +76,21 @@ def main():
                 assert page.locator('.art-card').count()==expected
                 assert page.locator('#status a').get_attribute('href')=='https://www.artic.edu/collection?q=ocean+%26+sky'
                 page.locator('#reset').click()
+                # A Photo Lab handoff uses only a hex fragment, never a remote museum API search.
+                page.evaluate("location.hash = 'colour=487189'")
+                page.wait_for_function("document.querySelectorAll('#colour-gallery article').length === 3")
+                assert page.input_value('#colour-text') == '#487189'
+                assert page.locator('#colour-gallery h3 a').first.get_attribute('href').startswith('https://www.artic.edu/artworks/')
+                assert 'Public domain' in page.locator('#colour-gallery .credit').first.inner_text()
+                assert page.locator('.art-card').count() == expected
+                page.locator('#colour-gallery [data-compare]').first.click()
+                assert page.locator('#colour-gallery [data-compare]').first.get_attribute('aria-pressed') == 'true'
+                page.fill('#colour-text','AA9900')
+                page.click('#colour-form button')
+                page.wait_for_function("document.querySelector('#colour-result').textContent.includes('AA9900')")
+                assert page.url.endswith('#colour=AA9900')
+                page.locator('#colour-presets button').first.click()
+                assert page.locator('#colour-share').get_attribute('href') == '#colour=487189'
                 page.screenshot(path=str(screenshots/'desktop.png'),full_page=True)
                 page.set_viewport_size({'width':390,'height':844})
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')

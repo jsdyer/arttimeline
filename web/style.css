@@ -22,3 +22,31 @@
 #other-collection li a{font-weight:700;text-decoration:underline}
 #other-collection p{line-height:1.55;margin:.5rem 0;max-width:72ch}
 #other-collection img{display:block;width:100%;max-height:16rem;object-fit:contain}
+
+.hero-colour{display:inline-block;padding:14px 10px}
+.pigments{padding:40px max(5%,calc((100vw - 1260px)/2));background:#f3eee3}
+.pigment-head{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px}
+.pigment-head .eyebrow{margin-bottom:10px}
+.pigment-head h2+p{font-size:15px;line-height:1.6;margin:12px 0 0;max-width:60ch}
+#colour-form{display:grid;grid-template-columns:60px minmax(105px,1fr) auto;gap:10px;align-items:end}
+#colour-form button{min-height:48px}
+#colour-text{font:1rem ui-monospace,monospace}
+#colour-picker{padding:4px;cursor:pointer}
+#colour-presets,.colour-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#colour-presets{margin-top:12px}
+#colour-presets button,.colour-controls button{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:7px 10px;min-height:38px}
+#colour-presets button:hover,.colour-controls button:hover,.colour-controls button[aria-pressed=true]{background:var(--teal);color:white}
+.colour-chip{flex:none;display:inline-block;vertical-align:middle;width:22px;height:22px;border-radius:50%;border:1px solid #0003}
+#colour-result:empty,#colour-gallery:empty{display:none}
+#colour-result,.swatch-caption{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:26px 0 16px}
+#colour-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#colour-gallery article{display:flex;flex-direction:column;background:white;overflow-wrap:anywhere;border:1px solid var(--line)}
+#colour-gallery h3{font:normal 23px/1.25 Georgia,serif;margin-bottom:10px}
+#colour-gallery h3 a{text-decoration-thickness:1px}
+#colour-gallery .art-image{background:#e6e3db;padding:12px;height:225px}
+#colour-gallery .swatch-caption{margin-top:0}
+.colour-controls{margin-top:auto}
+#colour-foot{margin-top:20px;font-size:14px}
+#colour-foot .fine{margin:10px 0 0;color:#40564f}
+@media(max-width:900px){.pigment-head{grid-template-columns:1fr;gap:20px}#colour-gallery{grid-template-columns:1fr}#colour-gallery article{display:grid;grid-template-columns:40% 1fr;align-items:center}}
+@media(max-width:550px){#colour-form{grid-template-columns:65px 1fr}#colour-form button{grid-column:1/-1}#colour-gallery article{display:flex;align-items:stretch}}

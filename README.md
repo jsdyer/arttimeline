@@ -8,7 +8,19 @@ Search for an artist, place or subject; page through the museums' results; filte
 Search the Met, Chicago or Cleveland live, then compare periods and materials across six museums. The opening selection adds Montréal, NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json.
 
 Explore Harvard Art Museums from the optional panel beside the main search. Look for the same artist or subject at Harvard. Sort the matches by starting year. Open a title to view available images and rights at Harvard. These works stay outside your saved comparison.
+Choose a swatch or bring a single hex colour from Photo Lab. Compare the closest Chicago paintings from three different decades and follow a painting’s swatch to the next set.
 <!-- /coolcode:guide -->
+
+## Match a colour
+
+Try [slate blue](https://coolcode.ca/arttimeline/#colour=487189) or pick a pixel in [Photo Lab](https://coolcode.ca/photolab/#drop). The link format is `#colour=RRGGBB`. Only that six-digit sRGB value travels in the URL fragment, with no photo or metadata. The browser compares the colour to the saved index locally. It requests matched images from the museum as they come into view. The colour results stay separate from the main search, timeline and gallery CSV. They can enter the same two-work comparison and its JSON export.
+
+The index uses the Art Institute of Chicago’s [published API dataset](https://github.com/art-institute-of-chicago/api-data). It includes paintings marked public domain with an image ID, title, credit, date and dominant HSL swatch. Metadata fields used here are CC0. No catalogue descriptions or image files are mirrored. Review the [museum’s image policy](https://www.artic.edu/image-licensing) before reuse.
+
+The matcher converts HSL to sRGB, then ranks by Euclidean distance in [OKLab](https://bottosson.github.io/posts/oklab/), keeping the first match per decade based on the starting year and excluding repeated images. A catalogue swatch may reflect a small area of the picture and the closest match to a vivid colour can be muted.
+
+Run `python3 scripts/colours.py` with Python 3.11 or newer to download the museum’s compressed archive and rebuild this separate static index. To reuse a downloaded archive, add `--archive /path/to/artic-api-data.tar.bz2`. The script streams regular artwork files without unpacking them. It stores the archive SHA-256 and indexing time, and retains the previous index on failure. Review and commit `web/data/colours.json` after testing. The regular opening collection refresh leaves this manually refreshed selection alone. Edit `colourPresets` in `web/config.json` to change example swatches.
+
 
 ## Try it
 

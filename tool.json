@@ -1,7 +1,7 @@
 {
   "id": "arttimeline",
   "title": "Art Timeline",
-  "description": "Explore art across centuries, compare works and search Harvard Art Museums for related pieces.",
+  "description": "Match a photo colour to Chicago paintings, compare artworks through time and search museum collections.",
   "category": "media",
   "tags": [
     "art",
@@ -10,7 +10,10 @@
     "timeline",
     "culture",
     "Harvard Art Museums",
-    "paintings"
+    "paintings",
+    "colour",
+    "Photo Lab",
+    "Chicago"
   ],
   "icon": "library-big",
   "url": "/arttimeline/",
@@ -23,7 +26,7 @@
   },
   "data_info": {
     "mode": "mixed",
-    "detail": "Search the Met, Chicago, Cleveland and Harvard live. Dated selections include NGA, Getty and Montréal. Check image rights on each record.",
+    "detail": "Search the Met, Chicago, Cleveland and Harvard live. Compare saved Chicago colours and dated records from NGA, Getty and Montréal.",
     "cadence": "Live museum searches; opening collection and Montréal selection refreshed manually"
   }
 }
