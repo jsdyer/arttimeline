@@ -50,3 +50,12 @@
 #colour-foot .fine{margin:10px 0 0;color:#40564f}
 @media(max-width:900px){.pigment-head{grid-template-columns:1fr;gap:20px}#colour-gallery{grid-template-columns:1fr}#colour-gallery article{display:grid;grid-template-columns:40% 1fr;align-items:center}}
 @media(max-width:550px){#colour-form{grid-template-columns:65px 1fr}#colour-form button{grid-column:1/-1}#colour-gallery article{display:flex;align-items:stretch}}
+.collection-record{overflow-wrap:anywhere;line-height:1.6}
+.collection-record h1{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.1;letter-spacing:-.025em}
+.collection-record h2{font-size:1.5rem;margin:.9em 0 .4em}
+.collection-record dt{color:var(--teal);font-weight:bold}
+.collection-record dd{margin:0 0 .85rem}
+.collection-record ul{padding-left:1.2rem}
+.collection-record li{margin:.45rem 0;scroll-margin-top:4rem}
+.collection-record li:target{background:#fff0c8}
+.collection-record nav{border-top:1px solid var(--line);margin:1.4rem 0}

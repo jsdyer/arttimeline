@@ -93,6 +93,8 @@ Verified with real source exports and one JPEG header from each new provider, th
 
 ## Refresh Montréal records
 
+The collection directory and record headings distinguish repeated titles by artist and, when needed, accession number. Record URLs still use the original artwork title and key. Each record links to other works by that artist when available, otherwise to works of the same type.
+
 Run python3 scripts/refresh_mac.py to download the Musée d’art contemporain de Montréal public-domain selection, inspect web/data/mac.json and publish the changes. Museum metadata is CC BY 4.0. Image files are not copied; follow the museum link for individual image terms. This snapshot is separate from the configured live searches and opening-collection refresh.
 
 ## Optional Harvard Art Museums search

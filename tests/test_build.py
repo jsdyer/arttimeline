@@ -1,4 +1,6 @@
 import json
+from html import escape
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -33,6 +35,32 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_collection_labels_and_crosslinks(self):
+        from mac_pages import make_slug
+        build(self.root)
+        directory = self.root / "dist/canadian-art"
+        index = (directory / "index.html").read_text()
+        records = json.loads((self.root / "web/data/mac.json").read_text())['records']
+        catalogue = {make_slug(r): r for r in records}
+        titles = set()
+        for slug, record in catalogue.items():
+            page = (directory / slug / "index.html").read_text()
+            label = re.search(r'<h1>(.*?)</h1>', page, re.S)[1]
+            self.assertIn(escape(record['title']), label)
+            self.assertIn(f'<title>{label} · Art Timeline</title>', page)
+            self.assertNotIn(label.casefold(), titles)
+            titles.add(label.casefold())
+            self.assertIn(f'id="{slug}"><a href="./{slug}/">{label}</a>', index)
+            self.assertIn(f'href="../#{slug}"', page)
+            peers = re.findall(r'href="\.\./([a-z0-9-]+)/"', page)
+            group = [r for r in records if r['artist'] == record['artist']]
+            key = 'artist' if len(group) > 1 and record['artist'] != 'Artist unrecorded' else 'type'
+            if any(r['key'] != record['key'] and r[key] == record[key] for r in records):
+                self.assertTrue(peers)
+            for target in peers:
+                self.assertNotEqual(target, slug)
+                self.assertEqual(catalogue[target][key], record[key])
 
     def test_reporting_is_scoped_to_initialized_coolcode_tools(self):
         for owner, slug, enabled in [

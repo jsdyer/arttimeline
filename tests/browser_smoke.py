@@ -95,6 +95,18 @@ def main():
                 page.set_viewport_size({'width':390,'height':844})
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 page.screenshot(path=str(screenshots/'mobile.png'),full_page=True)
+                page.goto(f'http://127.0.0.1:{server.server_port}/arttimeline/canadian-art/')
+                page.locator('main li a').filter(has_text='Sans titre').first.click()
+                assert 'Sans titre' in page.inner_text('h1')
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                next_work = page.locator('main nav li a').first
+                next_url = next_work.evaluate('(a) => a.href')
+                next_work.click()
+                assert page.url == next_url
+                slug = page.url.rstrip('/').split('/')[-1]
+                page.get_by_text('Browse the Montréal selection').click()
+                assert page.locator('li:target').get_attribute('id') == slug
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors,errors
                 browser.close()
         finally: server.shutdown()
